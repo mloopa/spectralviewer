@@ -1,0 +1,30 @@
+[project]
+name = "spectral-viewer"
+version = "0.1.0"
+description = "Desktop tool for viewing and exporting ASD spectral reflectance data"
+authors = [{name = "Spectral Viewer Team"}]
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+    "PySide6>=6.6.0",
+    "pyqtgraph>=0.13.3",
+    "numpy>=1.24.0",
+    "scipy>=1.11.0",
+    "pyASDReader>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-qt>=4.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_backend"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.scripts]
+spectral-viewer = "app.main:main"
